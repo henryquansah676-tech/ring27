@@ -1,14 +1,613 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="RING/27 – The Astronomical Observatory. Beyond the Shadow. Into the Cosmos." />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>RING/27 · The Astronomical Observatory</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RING/27 — The 6 February 2027 annular eclipse over Accra, Ghana</title>
+  <meta name="description" content="An interactive solar-eclipse and weather simulator for Accra, Ghana — Saturday 6 February 2027. Scrub the day, shape the sky, and watch the ring of fire sink into the Gulf of Guinea.">
+  <meta name="theme-color" content="#07110f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1716'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ffb35c' stroke-width='9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#simulation">Skip to the simulation</a>
+
+  <header class="nav" id="siteNav">
+    <a class="brand" href="#simulation" aria-label="RING/27 — back to the simulation">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="8.2" fill="none" stroke="currentColor" stroke-width="3.4"/>
+        <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">RING<em>/</em>27</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#simulation">Simulation</a>
+      <a href="#eclipse">The eclipse</a>
+      <a href="#weather">Weather</a>
+      <a href="#watch">Where to stand</a>
+      <a href="#ghana">Across Ghana</a>
+      <a href="#safety">Eye safety</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-place"><span class="live-dot" aria-hidden="true"></span>Accra · GMT</span>
+      <span class="nav-countdown" id="navCountdown" aria-label="Countdown to first contact">T−54d</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO / SIMULATION ================= -->
+    <section class="hero" id="simulation" aria-label="Eclipse simulation over Accra">
+      <div class="hero-bg">
+        <canvas id="sky" role="img" aria-label="Animated painting of the Accra coast as the annular eclipse sets over the Gulf of Guinea"></canvas>
+        <div class="scene-shade" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="rule" aria-hidden="true"></span>06.02.27 · Accra, Ghana · Saturday</p>
+          <h1 class="hero-title">When the sun<br>becomes <em>a ring.</em></h1>
+          <p class="hero-lede">On 6 February 2027 the Moon slides almost exactly across the Sun over the Gulf of Guinea. From Accra it is an <strong>annular eclipse</strong> — a blazing ring of fire hanging 4.5° above the western horizon as the afternoon turns to gold.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" id="ctaPlay" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6L16 10z" fill="currentColor"/></svg>
+              <span id="ctaLabel">Watch from first contact</span>
+            </button>
+            <a class="btn btn-ghost" href="#eclipse">How the ring unfolds
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11m0 0l-4.4-4.4M10 15l4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <ul class="hero-facts" aria-label="Key eclipse timings in Accra">
+            <li><span class="fact-k">First contact</span><span class="fact-v">16:41:51</span></li>
+            <li><span class="fact-k">Ring of fire</span><span class="fact-v">17:49:41</span></li>
+            <li><span class="fact-k">Maximum ring</span><span class="fact-v">17:52:26</span></li>
+            <li><span class="fact-k">Sunset</span><span class="fact-v">18:12:09</span></li>
+          </ul>
+          <p class="hero-footnote">Astronomical timings are real. Weather is an illustrative model of typical early-February Accra — not a forecast for 6 Feb 2027.</p>
+        </div>
+
+        <aside class="lab glass" id="weatherLab" aria-label="Weather lab">
+          <div class="lab-head">
+            <div>
+              <p class="eyebrow">Weather lab</p>
+              <h2 class="lab-title">Shape the sky</h2>
+            </div>
+            <span class="tag">Simulated</span>
+          </div>
+
+          <div class="lab-now">
+            <div class="lab-temp"><span id="tempBig">30.4</span><span class="unit">°C</span></div>
+            <div class="lab-cond">
+              <p class="cond-main" id="conditionText">Hazy sun, scattered cloud</p>
+              <p class="cond-sub" id="feelsText">Feels like 34° · High 33° / Low 25°</p>
+            </div>
+          </div>
+
+          <dl class="lab-metrics">
+            <div><dt>Humidity</dt><dd id="humidityVal">73%</dd></div>
+            <div><dt>Rain chance</dt><dd id="rainVal">3%</dd></div>
+            <div><dt>Breeze</dt><dd id="windVal">14 km/h</dd></div>
+            <div><dt>Visibility</dt><dd id="visVal">10 km</dd></div>
+          </dl>
+
+          <div class="lab-presets">
+            <p class="lab-sub"><span>Scenarios</span><span class="lab-sub-val" id="presetNote">Typical 6 Feb</span></p>
+            <div class="chips" role="group" aria-label="Weather scenarios">
+              <button class="chip is-active" type="button" data-preset="typical" aria-pressed="true">Typical 6 Feb</button>
+              <button class="chip" type="button" data-preset="clear" aria-pressed="false">Crystal clear</button>
+              <button class="chip" type="button" data-preset="harmattan" aria-pressed="false">Harmattan haze</button>
+              <button class="chip" type="button" data-preset="cloudy" aria-pressed="false">Passing cloud</button>
+            </div>
+          </div>
+
+          <div class="lab-sliders">
+            <label class="slider" for="cloudRange">
+              <span class="slider-head"><span>Cloud cover</span><output id="cloudOut" for="cloudRange">Scattered · 22%</output></span>
+              <input type="range" id="cloudRange" min="0" max="100" step="1" value="22">
+            </label>
+            <label class="slider" for="hazeRange">
+              <span class="slider-head"><span>Harmattan haze</span><output id="hazeOut" for="hazeRange">Light haze · 40%</output></span>
+              <input type="range" id="hazeRange" min="0" max="100" step="1" value="40">
+            </label>
+            <label class="slider" for="breezeRange">
+              <span class="slider-head"><span>Sea breeze</span><output id="breezeOut" for="breezeRange">14 km/h · SW</output></span>
+              <input type="range" id="breezeRange" min="2" max="30" step="1" value="14">
+            </label>
+          </div>
+
+          <div class="score">
+            <div class="score-head">
+              <span class="score-k">Viewing outlook</span>
+              <span class="score-label" id="scoreLabel">Good</span>
+            </div>
+            <div class="score-row">
+              <span class="score-num" id="scoreVal">82</span>
+              <span class="score-den">/ 100</span>
+              <div class="score-bar" role="presentation"><i id="scoreFill" style="width:82%"></i></div>
+            </div>
+            <p class="score-note" id="scoreNote">Soft haze or a few clouds may drift near the ring. Watch the western horizon.</p>
+          </div>
+        </aside>
+
+        <div class="dock glass" role="group" aria-label="Time controls">
+          <div class="dock-top">
+            <div class="clock">
+              <p class="eyebrow">Accra local time · GMT</p>
+              <div class="clock-row">
+                <span class="clock-time" id="timeDisplay">17:52:26</span>
+                <span class="phase-chip" id="phaseChip" data-phase="maximum">Maximum ring</span>
+              </div>
+            </div>
+            <div class="dock-meta">
+              <span class="dock-date">Sat 6 Feb 2027</span>
+              <span class="dock-stat" id="solarInfo">Sun 4.5° above WSW horizon</span>
+              <span class="dock-stat" id="eclipseInfo">Magnitude 0.945 · 83.8% obscured</span>
+            </div>
+          </div>
+
+          <div class="timeline" id="timeline" role="slider" tabindex="0"
+               aria-label="Time of day on Saturday 6 February 2027, Accra time"
+               aria-valuemin="18000" aria-valuemax="72000" aria-valuenow="64346" aria-valuetext="17:52:26, Maximum ring">
+            <div class="timeline-track">
+              <span class="track-night track-left" aria-hidden="true"></span>
+              <span class="track-day" aria-hidden="true"></span>
+              <span class="track-eclipse" id="trackEclipse" aria-hidden="true"></span>
+              <span class="track-progress" id="timelineProgress" aria-hidden="true"></span>
+            </div>
+            <div class="timeline-marks" aria-hidden="true">
+              <span class="mark" id="markSunrise">Sunrise 06:17</span>
+              <span class="mark mark-ring" id="markRing">Ring of fire 17:52</span>
+              <span class="mark mark-sunset" id="markSunset">Sunset 18:12</span>
+            </div>
+            <div class="timeline-thumb" id="timelineThumb" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="timeline-scale" id="timelineScale" aria-hidden="true">
+            <span data-h="5">05:00</span>
+            <span data-h="8">08:00</span>
+            <span data-h="11">11:00</span>
+            <span data-h="14">14:00</span>
+            <span data-h="17">17:00</span>
+            <span data-h="20">20:00</span>
+          </div>
+
+          <div class="transport">
+            <div class="transport-left">
+              <button class="play-btn" id="playBtn" type="button" aria-label="Play the eclipse">
+                <svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.4 4.1v11.8L16.2 10z" fill="currentColor"/></svg>
+                <svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.6" y="4.2" width="3.2" height="11.6" rx="0.8" fill="currentColor"/><rect x="11.2" y="4.2" width="3.2" height="11.6" rx="0.8" fill="currentColor"/></svg>
+              </button>
+              <span class="play-state" id="playState">Paused — drag the timeline or press play</span>
+            </div>
+            <div class="transport-right">
+              <div class="segmented" role="group" aria-label="Playback speed">
+                <button class="speed is-active" type="button" data-speed="60" aria-pressed="true">1 min/s</button>
+                <button class="speed" type="button" data-speed="120" aria-pressed="false">2 min/s</button>
+                <button class="speed" type="button" data-speed="300" aria-pressed="false">5 min/s</button>
+              </div>
+              <div class="jump-group" role="group" aria-label="Jump to moment">
+                <button class="jump" type="button" data-jump="sunrise">Sunrise</button>
+                <button class="jump" type="button" data-jump="first">First contact</button>
+                <button class="jump" type="button" data-jump="ring">Ring</button>
+                <button class="jump" type="button" data-jump="sunset">Sunset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01 THE ECLIPSE ================= -->
+    <section class="section paper" id="eclipse">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>01 — The eclipse</p>
+          <h2 class="section-title">Five minutes, thirty-one seconds <em>of ring.</em></h2>
+          <p class="section-lede">The Moon is too far from Earth on 6 February 2027 to cover the Sun completely. Instead it settles inside the solar disc and leaves a thin, brilliant circle of photosphere exposed — an annular eclipse. In Accra the whole show runs from first contact at 16:41:51 to sunset at 18:12:09, with the ring hanging impossibly low over the Gulf of Guinea.</p>
+        </div>
+
+        <div class="acts" role="group" aria-label="Moments of the eclipse — select one to jump the simulation">
+          <button class="act reveal" type="button" data-jump="first">
+            <span class="act-art" aria-hidden="true">
+              <span class="art-sys" style="--mx:-1.32;--my:-0.58"><span class="art-sun"></span><span class="art-moon"></span></span>
+              <span class="art-horizon"></span>
+            </span>
+            <span class="act-meta"><span class="act-no">01</span><span class="act-time">16:41:51</span></span>
+            <span class="act-title">First bite</span>
+            <span class="act-copy">A dark notch takes the Sun's upper-left edge, about 18° above the west-southwest horizon. From here the Moon spends just over an hour swallowing the disc.</span>
+            <span class="act-go">Jump to moment <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m0 0L8.6 4.6M12 8l-3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+
+          <button class="act reveal" type="button" data-jump="ringStart">
+            <span class="act-art" aria-hidden="true">
+              <span class="art-sys art-ring" style="--mx:-0.083;--my:-0.009"><span class="art-sun"></span><span class="art-moon"></span></span>
+              <span class="art-horizon"></span>
+            </span>
+            <span class="act-meta"><span class="act-no">02</span><span class="act-time">17:49:41</span></span>
+            <span class="act-title">The ring forms</span>
+            <span class="act-copy">The last sliver of photosphere closes on itself. Baily's beads flare once through a lunar valley, then a continuous circle of fire stands clear of the Moon.</span>
+            <span class="act-go">Jump to moment <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m0 0L8.6 4.6M12 8l-3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+
+          <button class="act reveal" type="button" data-jump="maximum">
+            <span class="act-art" aria-hidden="true">
+              <span class="art-sys art-ring art-max" style="--mx:-0.010;--my:0.023"><span class="art-sun"></span><span class="art-moon"></span></span>
+              <span class="art-horizon"></span>
+            </span>
+            <span class="act-meta"><span class="act-no">03</span><span class="act-time">17:52:26</span></span>
+            <span class="act-title">Maximum ring</span>
+            <span class="act-copy">Magnitude 0.945 and 83.8% of the Sun's area hidden. The ring rides only 4.5° above the horizon at 254° — about four fingers at arm's length, sinking by the second.</span>
+            <span class="act-go">Jump to moment <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m0 0L8.6 4.6M12 8l-3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+
+          <button class="act reveal" type="button" data-jump="ringEnd">
+            <span class="act-art" aria-hidden="true">
+              <span class="art-sys art-ring" style="--mx:0.07;--my:0.03"><span class="art-sun"></span><span class="art-moon"></span></span>
+              <span class="art-horizon"></span>
+            </span>
+            <span class="act-meta"><span class="act-no">04</span><span class="act-time">17:55:12</span></span>
+            <span class="act-title">The ring breaks</span>
+            <span class="act-copy">Sunlight spills back through a valley on the lunar limb. Baily's beads flash like a string of pearls, the ring dissolves, and a blazing crescent returns.</span>
+            <span class="act-go">Jump to moment <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m0 0L8.6 4.6M12 8l-3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+
+          <button class="act reveal" type="button" data-jump="sunset">
+            <span class="act-art" aria-hidden="true">
+              <span class="art-sys" style="--mx:1.04;--my:0.52"><span class="art-sun"></span><span class="art-moon"></span></span>
+              <span class="art-horizon"></span>
+            </span>
+            <span class="act-meta"><span class="act-no">05</span><span class="act-time">18:12:09</span></span>
+            <span class="act-title">Sunset, still eclipsed</span>
+            <span class="act-copy">The bitten Sun touches the Gulf of Guinea and slips from view. The eclipse is far from over — the partial phase ends at 18:54:59, safely below the horizon.</span>
+            <span class="act-go">Jump to moment <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m0 0L8.6 4.6M12 8l-3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </div>
+
+        <dl class="stat-band reveal">
+          <div><dt>First bite to ring</dt><dd>67<span>min</span> 50<span>s</span></dd></div>
+          <div><dt>Ring of fire</dt><dd>5<span>min</span> 31<span>s</span></dd></div>
+          <div><dt>Eclipse magnitude</dt><dd>0.945</dd></div>
+          <div><dt>Sun covered at peak</dt><dd>83.8<span>%</span></dd></div>
+          <div><dt>Sun altitude at peak</dt><dd>4.5<span>°</span></dd></div>
+          <div><dt>Direction at peak</dt><dd>254<span>° WSW</span></dd></div>
+        </dl>
+        <p class="section-note reveal">A note on sunset: the ring peaks at 17:52:26, when the Sun is already just 4.5° high and the light feels like dusk — easy to remember as “around 5:52”. True sunset in Accra follows at 18:12:09, with the Sun still partly eclipsed. All timings are local GMT (UTC+0).</p>
+      </div>
+    </section>
+
+    <!-- ================= 02 THE WEATHER ================= -->
+    <section class="section paper paper-warm" id="weather">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>02 — The weather</p>
+          <h2 class="section-title">February in Accra: hot, bright, <em>a little dusty.</em></h2>
+          <p class="section-lede">Early February sits in the heart of Accra's dry season. The rains are months away, the afternoon is reliably hot, and the sky is usually clear or lightly scattered. The one wild card is Harmattan dust, which can soften the Sun and paint the horizon amber at exactly the wrong — or right — moment.</p>
+        </div>
+
+        <div class="weather-grid">
+          <div class="weather-copy reveal">
+            <article class="weather-point">
+              <h3><span>01</span> Heat that lingers</h3>
+              <p>Typical 6 February highs reach <strong>33–34°C</strong> (91–93°F) with overnight lows near <strong>25–26°C</strong> (77–79°F). At first contact the air is still around <strong>30–32°C</strong>, and humidity near 70% makes it feel closer to 34°C. The eclipse steals a little warmth too — our model lets the air cool by roughly half a degree at maximum.</p>
+            </article>
+            <article class="weather-point">
+              <h3><span>02</span> Dry skies, low rain chance</h3>
+              <p>Rain is very unlikely: the dry season runs on a steady onshore flow off the Gulf of Guinea. Expect clear or lightly scattered cloud, with only a small chance of a passing coastal shower. In the Weather Lab, pushing cloud cover past 50% models that outside chance — and drags the viewing score down quickly.</p>
+            </article>
+            <article class="weather-point">
+              <h3><span>03</span> Harmattan haze</h3>
+              <p>Fine Saharan dust often lingers in the lower atmosphere in February. It rarely blocks the Sun, but near the horizon it dims the disc, deepens its colour to orange-red, and spreads a warm, muted glow across the sunset. At 4.5° altitude the light is already passing through a long slice of that haze, which is why the low ring can look softly swollen and amber.</p>
+            </article>
+            <article class="weather-point">
+              <h3><span>04</span> A gentle sea breeze</h3>
+              <p>By mid-afternoon the land has heated enough to pull air onshore from the Gulf — typically a gentle south-westerly of <strong>10–18 km/h</strong>. It takes the edge off the heat on beaches and rooftops, drifts scattered cloud slowly inland, and keeps palm fronds moving in the simulation.</p>
+            </article>
+          </div>
+
+          <div class="chart-card reveal">
+            <div class="chart-head">
+              <div>
+                <p class="eyebrow eyebrow-light">Simulated day</p>
+                <h3>Temperature at Accra</h3>
+              </div>
+              <span class="chart-pill" id="chartPeak">33.4° peak</span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="tempChart" viewBox="0 0 640 330" role="img" aria-label="Simulated air temperature curve for Accra on 6 February, from 05:00 to 20:00, peaking near 33°C mid-afternoon and cooling during the eclipse"></svg>
+            </div>
+            <div class="chart-legend">
+              <span><i class="lg-line" aria-hidden="true"></i>Air temperature</span>
+              <span><i class="lg-band" aria-hidden="true"></i>Eclipse window</span>
+              <span><i class="lg-dot" aria-hidden="true"></i>Current time</span>
+            </div>
+            <p class="chart-note">Illustrative curve driven by the Weather Lab above — it responds to your cloud, haze and breeze settings. It is not a forecast for 6 Feb 2027.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 WHERE TO STAND ================= -->
+    <section class="section paper" id="watch">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>03 — Where to stand</p>
+          <h2 class="section-title">Chase the horizon, <em>not the zenith.</em></h2>
+          <p class="section-lede">At maximum the ring hangs only 4.5° above the horizon — about four fingers held at arm's length. Buildings, palms and cloud banks all live in that narrow band, so the real hunt in Accra is not for dark sky but for a clean, unobstructed view toward the west-southwest.</p>
+        </div>
+
+        <div class="spot-grid">
+          <article class="spot reveal">
+            <div class="spot-art">
+              <img src="img/spots/labadi-beach.jpg" alt="Sunset over Labadi Beach with rows of wooden loungers and thatched umbrellas on the sand beside a palm tree" width="738" height="411" loading="lazy" decoding="async">
+            </div>
+            <div class="spot-body">
+              <p class="spot-kicker">Beach · west-facing</p>
+              <h3>Labadi Beach</h3>
+              <p>Open sand facing the Gulf of Guinea. The eclipsed Sun sinks straight into the sea while fishing canoes bob across the amber glitter path. Get there early — the beach fills up on the afternoon of the eclipse.</p>
+            </div>
+          </article>
+
+          <article class="spot reveal">
+            <div class="spot-art">
+              <img src="img/spots/independence-arch.jpg" alt="The Black Star Gate at Independence Square, Accra, with the sun setting through its central arch" width="554" height="554" loading="lazy" decoding="async">
+            </div>
+            <div class="spot-body">
+              <p class="spot-kicker">Plaza · iconic foreground</p>
+              <h3>Independence Square</h3>
+              <p>Wide open paving with the Black Star Gate as a ready-made silhouette. The Sun sets well to the right of the arch, over the sea — frame the gate on the left of your photo and let the ring hang low beside it.</p>
+            </div>
+          </article>
+
+          <article class="spot reveal">
+            <div class="spot-art">
+              <img src="img/spots/jamestown-lighthouse.jpg" alt="The red-and-white Jamestown Lighthouse in Accra standing against a golden sunset sky" width="594" height="762" loading="lazy" decoding="async">
+            </div>
+            <div class="spot-body">
+              <p class="spot-kicker">Cliff-top · harbour</p>
+              <h3>Jamestown Lighthouse</h3>
+              <p>Accra's red-and-white lighthouse above the old fishing harbour: palms, surf boats and a working waterfront give the sunset scale. The headland trims the lowest degree of sky, so pick the eastern end of the shore.</p>
+            </div>
+          </article>
+
+          <article class="spot reveal">
+            <div class="spot-art">
+              <img src="img/spots/sakumono-aerial.jpg" alt="Aerial view of Accra's coast east of the city: waves breaking along a long sandy beach between a lagoon and green shoreline" width="738" height="414" loading="lazy" decoding="async">
+            </div>
+            <div class="spot-body">
+              <p class="spot-kicker">Quieter coast · east of the city</p>
+              <h3>Sakumono &amp; Tema coast</h3>
+              <p>A short drive east of central Accra, the coastline opens into long, quiet beaches with a nearly unbroken sea horizon — and if the city air is dusty, the cleaner breeze off the water is a welcome bonus.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="field-notes reveal">
+          <div class="note"><span class="note-k">Face</span><span class="note-v">WSW · 254°</span></div>
+          <div class="note"><span class="note-k">Arrive</span><span class="note-v">By 16:00 GMT</span></div>
+          <div class="note"><span class="note-k">Bring</span><span class="note-v">ISO 12312-2 glasses, water, hat</span></div>
+          <div class="note note-wide"><span class="note-k">Elsewhere in Ghana</span><span class="note-v">The ring zone clips the south of the country: Accra, Cape Coast, Takoradi, Koforidua and Ho sit under the ring of fire, along with southern Ashanti around Obuasi and the far south-west of Western North. Kumasi, Sunyani, Tamale and the north see a deep partial eclipse — no ring. <a href="#ghana">Open the Ghana map below.</a></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 ACROSS GHANA ================= -->
+    <section class="section paper ghana" id="ghana">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>04 — Across Ghana</p>
+          <h2 class="section-title">One country, <em>sixteen skies.</em></h2>
+          <p class="section-lede">The ring of fire only clips the south of Ghana — yet every region gets a show, from Takoradi's six-minute ring to Bolgatanga's shallow bite. Tap a region on the map, a chip, or a row in the list to zoom in on its places, their exact locations and what the eclipse will do there.</p>
+        </div>
+
+        <div class="atlas-chips reveal" id="atlasChips" role="group" aria-label="Choose a region of Ghana"></div>
+
+        <div class="atlas reveal">
+          <div class="atlas-map">
+            <div class="atlas-canvas">
+              <svg id="ghanaMap" viewBox="0 0 595 839" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Interactive map of Ghana showing eclipse visibility by region"></svg>
+            </div>
+            <div class="atlas-foot">
+              <ul class="atlas-legend" aria-label="Map legend">
+                <li><i class="ml-band" aria-hidden="true"></i>Ring of fire band</li>
+                <li><i class="ml-limit" aria-hidden="true"></i>Northern limit</li>
+                <li><i class="ml-dot" aria-hidden="true"></i>Regional capital</li>
+              </ul>
+              <div class="atlas-actions">
+                <span class="atlas-hint" id="atlasHint">Tap a region to zoom in</span>
+                <button class="atlas-reset" id="atlasReset" type="button" hidden>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 3.2L4.8 8l4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  All Ghana
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="atlas-panel" id="atlasPanel">
+            <p class="atlas-fallback">Region details load with JavaScript. Every region of Ghana sees at least a deep partial eclipse on 6 February 2027; the annular “ring of fire” crosses the southern third of the country — Greater Accra, Central, Western, Eastern, Volta, southern Ashanti and the far south-west of Western North.</p>
+          </div>
+        </div>
+        <p class="sr-only" id="atlasStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ================= 05 EYE SAFETY ================= -->
+    <section class="section safety" id="safety">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow-light"><span class="rule" aria-hidden="true"></span>05 — Eye safety</p>
+          <h2 class="section-title">Look up safely. <em>The ring is still the Sun.</em></h2>
+          <p class="section-lede">An annular eclipse is never a total one. Even at Accra's maximum, roughly 16% of the Sun's area stays uncovered — many times brighter than anything your retina can safely take. The five and a half minutes of ring are just as dangerous to look at as the full midday Sun. Certified protection, the whole way through.</p>
+        </div>
+
+        <div class="rules">
+          <article class="rule-card reveal">
+            <span class="rule-no">01</span>
+            <h3>Certified filters only</h3>
+            <p>Use eclipse glasses or handheld viewers marked <strong>ISO 12312-2</strong>, and check them for scratches, pinholes or creases before every use. Ordinary sunglasses, no matter how dark, are never enough.</p>
+          </article>
+          <article class="rule-card reveal">
+            <span class="rule-no">02</span>
+            <h3>No naked-eye ring</h3>
+            <p>During <em>totality</em> the corona is safe to admire. Annularity is different: the Sun's photosphere is never fully hidden, so the “ring of fire” must only be seen through certified filters — no exceptions.</p>
+          </article>
+          <article class="rule-card reveal">
+            <span class="rule-no">03</span>
+            <h3>Use the pinhole trick</h3>
+            <p>Let sunlight through a small hole in card, a colander or the gaps between palm fronds onto pale paper on the ground. You'll watch the Moon take bite after bite out of a tiny projected Sun — with your back turned.</p>
+          </article>
+        </div>
+
+        <div class="safety-strip reveal">
+          <div class="strip-col strip-bad">
+            <h4><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.4 13.6L13.6 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Never look through</h4>
+            <ul>
+              <li>Ordinary sunglasses or smoked glass</li>
+              <li>Exposed or developed film</li>
+              <li>Polarising or ND camera filters</li>
+              <li>Binoculars, telescopes or finders without a solar filter</li>
+            </ul>
+          </div>
+          <div class="strip-col strip-good">
+            <h4><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 9.3l2.5 2.5 4.8-5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Always safe</h4>
+            <ul>
+              <li>Certified ISO 12312-2 eclipse glasses or viewers</li>
+              <li>Indirect projection: pinhole, colander, leafy shade</li>
+              <li>Solar filters fitted in front of binoculars, telescopes or camera lenses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="#simulation" aria-label="RING/27 — back to top">
+            <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+              <circle cx="14" cy="14" r="8.2" fill="none" stroke="currentColor" stroke-width="3.4"/>
+              <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+            </svg>
+            <span class="brand-word">RING<em>/</em>27</span>
+          </a>
+          <p class="footer-lede">An eclipse-weather simulator for Accra, Ghana.<br>Saturday 6 February 2027 · 5.545°N, 0.205°W · GMT (UTC+0).</p>
+          <p class="footer-tag">When the sun becomes a ring.</p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#simulation">Simulation</a></li>
+              <li><a href="#eclipse">The eclipse</a></li>
+              <li><a href="#weather">Weather</a></li>
+              <li><a href="#watch">Where to stand</a></li>
+              <li><a href="#ghana">Across Ghana</a></li>
+              <li><a href="#safety">Eye safety</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Timings &amp; data</h4>
+            <ul>
+              <li><a href="https://www.timeanddate.com/eclipse/in/ghana/accra?iso=20270206" target="_blank" rel="noopener noreferrer">Accra eclipse timings — timeanddate</a></li>
+              <li><a href="https://eclipse.gsfc.nasa.gov/OH/OH2027.html" target="_blank" rel="noopener noreferrer">NASA GSFC — 2027 eclipse catalogue</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Solar_eclipse_of_February_6,_2027" target="_blank" rel="noopener noreferrer">6 February 2027 eclipse — Wikipedia</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>About the model</h4>
+            <p class="footer-small">Contact times, magnitude and solar position follow published Accra ephemerides. Weather, temperature, rain chance and viewing score are illustrative — tuned to typical early-February Accra climate and responding to the Weather Lab controls. Nothing here is a forecast for 6 February 2027. The scene is a stylised painting, not a photograph or a sky-map.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>RING/27 · Simulated, not forecast</span>
+        <span>Built for the Gulf of Guinea · 2026</span>
+        <a href="#simulation">Back to top <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V4m0 0L4.4 7.6M8 4l3.6 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">This simulation needs JavaScript. The key timings for Accra on Saturday 6 February 2027: first contact 16:41:51 GMT, annularity 17:49:41–17:55:12, maximum 17:52:26, sunset 18:12:09.</div>
+  </noscript>
+
+  <!-- Kwame — client-side AI eclipse guide (floating bubble + closed drawer shell) -->
+  <div class="kwame" id="kwame">
+    <button type="button" class="kw-launcher" id="kwLauncher" aria-haspopup="dialog" aria-expanded="false" aria-controls="kwDrawer">
+      <span class="kw-launcher-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="17.2" fill="none" stroke="rgba(255,179,92,.4)" stroke-width="1.4"/><circle cx="20" cy="20" r="10.6" fill="none" stroke="#ffb35c" stroke-width="3.4"/><circle cx="20" cy="20" r="5.8" fill="#0c1716"/></svg>
+      </span>
+      <span class="kw-launcher-copy">
+        <span class="kw-launcher-label">Ask Kwame</span>
+        <span class="kw-launcher-sub">Eclipse guide<i class="kw-dot" id="kwLauncherDot" aria-hidden="true"></i></span>
+      </span>
+    </button>
+
+    <div class="kw-scrim" id="kwScrim" hidden></div>
+
+    <section class="kw-drawer" id="kwDrawer" role="dialog" aria-modal="false" aria-labelledby="kwTitle" tabindex="-1" hidden>
+      <header class="kw-head">
+        <span class="kw-avatar" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="17.2" fill="none" stroke="rgba(255,179,92,.4)" stroke-width="1.4"/><circle cx="20" cy="20" r="10.6" fill="none" stroke="#ffb35c" stroke-width="3.4"/><circle cx="20" cy="20" r="5.8" fill="#07100f"/></svg>
+        </span>
+        <div class="kw-id">
+          <p class="kw-kicker">Kwame · Akan for a Saturday-born</p>
+          <h2 class="kw-title" id="kwTitle">Your eclipse guide</h2>
+        </div>
+        <div class="kw-head-actions">
+          <button type="button" class="kw-icon-btn" id="kwSettingsBtn" aria-label="Kwame settings" aria-expanded="false" aria-controls="kwSettings" title="Settings — model &amp; API key">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="kw-icon-btn" id="kwCloseBtn" aria-label="Close Kwame" title="Close">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="kw-settings" id="kwSettings" hidden>
+        <form id="kwSettingsForm" class="kw-settings-form" autocomplete="off">
+          <label class="kw-field">
+            <span class="kw-label">Model · OpenRouter free tier</span>
+            <select id="kwModel" class="kw-select"></select>
+          </label>
+          <label class="kw-field">
+            <span class="kw-label">OpenRouter API key</span>
+            <span class="kw-key-row">
+              <input type="password" id="kwKey" class="kw-key-input" placeholder="sk-or-v1-…" spellcheck="false" autocapitalize="off" autocomplete="off" inputmode="text" aria-describedby="kwSettingsStatus">
+              <button type="button" class="kw-mini" id="kwKeyToggle" aria-label="Show API key" aria-pressed="false">Show</button>
+            </span>
+          </label>
+          <div class="kw-settings-actions">
+            <button type="submit" class="kw-btn-primary" id="kwSaveBtn">Save key</button>
+            <button type="button" class="kw-mini" id="kwForgetBtn">Forget key</button>
+            <button type="button" class="kw-mini kw-clear" id="kwClearBtn">Clear chat</button>
+          </div>
+          <p class="kw-status" id="kwSettingsStatus" role="status">No key yet.</p>
+          <p class="kw-note-small">Saved only in this browser and sent only to OpenRouter. Get a free key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a>; if a free model is blocked, check <a href="https://openrouter.ai/settings/privacy" target="_blank" rel="noopener noreferrer">privacy settings</a>.</p>
+        </form>
+      </div>
+
+      <div class="kw-log" id="kwLog" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation with Kwame"></div>
+
+      <div class="kw-chips" id="kwChips" role="group" aria-label="Quick actions"></div>
+
+      <form class="kw-form" id="kwForm">
+        <div class="kw-input-wrap">
+          <textarea id="kwInput" class="kw-input" rows="1" placeholder="Ask Kwame about the ring of fire…" aria-label="Message Kwame" maxlength="1200"></textarea>
+          <button type="submit" class="kw-send" id="kwSend" aria-label="Send message" title="Send">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.2 10 16.8 3.6 13.4 16.4l-3.1-5-7.1-1.4ZM10.3 11.4l3.6-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="kw-foot">Free AI can slip up — trust the timings on this page. Weather Lab is illustrative, not a forecast. Never look at the Sun without ISO 12312-2 filters.</p>
+      </form>
+    </section>
+  </div>
+
+  <script src="js/model.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/ghana.js"></script>
+  <script src="js/atlas.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/kwame.js"></script>
+</body>
 </html>

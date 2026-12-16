@@ -1,11 +1,24 @@
-# RING/27 — The Astronomical Observatory
-Run: `npm install && npm run dev`  ·  Build: `npm run build`
+# RING/27 — The 6 February 2027 annular eclipse over Accra, Ghana
+
+An interactive solar-eclipse and weather simulator for Accra, Ghana — Saturday 6 February 2027. Scrub the day, shape the sky, and watch the ring of fire sink into the Gulf of Guinea.
+
+## Run
+
+No build step. Serve the folder with any static file server:
+
+```
+npx serve .
+```
+
+or open `index.html` directly in a browser.
 
 ## Structure
-- `src/engine/astro.js` — ALL astronomy calculations (Astronomy Engine). No rendering code.
-- `src/components/` — reusable UI (Logo, Countdown, MoonPhase, EventsList, PlanetPanel, SolarSystemPreview).
-- `src/views/` — pages: Home (Stage 1), About, ComingSoon (modules for Stages 2–6).
-- `src/App.jsx` — hash-based navigation, accessibility "Calm" toggle.
 
-## Roadmap
-1 Foundation + dashboard ✔ · 2 Solar system · 3 Solar eclipse · 4 Lunar eclipse · 5 Ghana map · 6 Tracker · 7 Weather · 8 Polish
+- `index.html` — single-page markup (hero simulation, eclipse, weather, watch spots, Ghana atlas, safety)
+- `styles.css` — all styling
+- `js/model.js` — eclipse/astronomy calculations (eclipse timings for Accra)
+- `js/scene.js` — canvas sky/scene rendering
+- `js/ghana.js`, `js/atlas.js` — Ghana regions and watch-location data
+- `js/app.js` — UI wiring, playback clock, weather lab
+- `js/kwame.js` — assistant/guide features
+- `fonts/`, `img/` — self-hosted fonts and photography
