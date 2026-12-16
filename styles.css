@@ -1781,6 +1781,15 @@ input[type="range"]:focus-visible { outline-offset: 4px; }
 }
 .footer-base a:hover { color: var(--cream); }
 .footer-base svg { width: 13px; height: 13px; }
+.credits {
+  font-family: 'Pinyon Script', 'Fraunces', cursive;
+  font-size: 21px;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--gold-soft);
+  text-shadow: 0 0 18px rgba(255, 179, 92, .25);
+}
+.credits em { font-style: normal; }
 
 .noscript {
   position: fixed;
