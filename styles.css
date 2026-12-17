@@ -2992,14 +2992,22 @@ body.egg-open { overflow: hidden; }
   pointer-events: none;
   background: #02060a;
   opacity: 0;
-  animation: eclDim 96s linear infinite;
+/* --- the eclipse: full ~140s rise/set cycle with diamond-ring flickering --- */
+.egg-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #02060a;
+  opacity: 0;
+  animation: eclDim 140s linear infinite;
 }
 @keyframes eclDim {
-  0%, 10% { opacity: 0; }
-  40% { opacity: .36; }
-  58% { opacity: .3; }
-  78% { opacity: .1; }
-  90%, 100% { opacity: 0; }
+  0%, 12% { opacity: 0; }
+  28% { opacity: .38; }
+  55% { opacity: .32; }
+  75% { opacity: .1; }
+  88%, 100% { opacity: 0; }
 }
 
 .egg-eclipse {
@@ -3010,59 +3018,133 @@ body.egg-open { overflow: hidden; }
   width: clamp(150px, 19vw, 240px);
   aspect-ratio: 1;
   pointer-events: none;
-  animation: eclHover 60s ease-in-out infinite alternate;
+  animation: eclHover 70s ease-in-out infinite alternate;
 }
 @keyframes eclHover {
   from { transform: translate(-50%, 0); }
-  to { transform: translate(-50%, 10px); }
+  to { transform: translate(-50%, 15px); }
 }
 
 .egg-eclipse .ecl-halo {
   opacity: .55;
-  animation: eclHaloPulse 9s ease-in-out infinite alternate;
+  animation: eclHaloPulse 11s ease-in-out infinite alternate;
 }
 @keyframes eclHaloPulse { from { opacity: .45; } to { opacity: .68; } }
 
 .egg-eclipse .ecl-flare {
   opacity: 0;
-  animation: eclFlare 96s linear infinite;
+  animation: eclFlare 140s linear infinite;
 }
 @keyframes eclFlare {
-  0%, 40% { opacity: 0; }
-  50% { opacity: .6; }
-  60% { opacity: .55; }
-  72% { opacity: 0; }
+  0%, 38% { opacity: 0; }
+  45% { opacity: .65; }
+  55% { opacity: .6; }
+  68% { opacity: 0; }
   100% { opacity: 0; }
 }
 
-/* The moon's whole pass: waits off-frame, slides in, settles into annularity,
-   holds the ring, then travels on and fades beyond the halo. */
-.egg-eclipse .ecl-moon-g { animation: eclMoon 96s linear infinite; }
-@keyframes eclMoon {
-  0%   { transform: translate(-170px, -34px); opacity: 0; }
-  5%   { opacity: 1; }
-  12%  { transform: translate(-152px, -24px); opacity: 1; animation-timing-function: cubic-bezier(.42, .04, .3, 1); }
-  38%  { transform: translate(-20px, 5px); opacity: 1; }
-  46%  { transform: translate(0, 0); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  58%  { transform: translate(0, 0); opacity: 1; animation-timing-function: cubic-bezier(.55, .06, .35, 1); }
-  84%  { transform: translate(148px, 56px); opacity: 1; }
-  91%  { transform: translate(182px, 92px); opacity: 0; }
-  100% { transform: translate(182px, 92px); opacity: 0; }
+/* Diamond-ring flickering on entry and exit */
+.egg-eclipse .ecl-bead {
+  opacity: 0;
+  animation: eclBeads 140s linear infinite;
+}
+@keyframes eclBeads {
+  0%, 42% { opacity: 0; }
+  44% { opacity: .85; }
+  45% { opacity: .2; }
+  46% { opacity: .8; }
+  47% { opacity: .3; }
+  48% { opacity: .6; }
+  55% { opacity: .6; }
+  62% { opacity: .8; }
+  63% { opacity: .25; }
+  64% { opacity: .75; }
+  65% { opacity: .35; }
+  66% { opacity: .4; }
+  72%, 100% { opacity: 0; }
 }
 
-.egg-eclipse .ecl-ring  { opacity: 0; animation: eclRing 96s linear infinite; }
-.egg-eclipse .ecl-ring2 { opacity: 0; animation: eclRingSoft 96s linear infinite; }
+/* Full moon cycle: rises from below horizon, forms ring, sets below horizon */
+.egg-eclipse .ecl-moon-g { animation: eclMoon 140s linear infinite; }
+@keyframes eclMoon {
+  0%   { transform: translate(-220px, 140px); opacity: 0; }
+  6%   { transform: translate(-180px, 80px); opacity: 0; }
+  10%  { transform: translate(-160px, 48px); opacity: 1; animation-timing-function: cubic-bezier(.42, .04, .3, 1); }
+  38%  { transform: translate(-28px, 8px); opacity: 1; }
+  48%  { transform: translate(0, 0); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  60%  { transform: translate(0, 0); opacity: 1; animation-timing-function: cubic-bezier(.55, .06, .35, 1); }
+  88%  { transform: translate(180px, 70px); opacity: 1; }
+  94%  { transform: translate(210px, 110px); opacity: 0; }
+  100% { transform: translate(220px, 140px); opacity: 0; }
+}
+
+.egg-eclipse .ecl-ring  { opacity: 0; animation: eclRing 140s linear infinite; }
+.egg-eclipse .ecl-ring2 { opacity: 0; animation: eclRingSoft 140s linear infinite; }
 @keyframes eclRing {
   0%, 42% { opacity: 0; }
-  50% { opacity: 1; }
+  48% { opacity: 1; }
   60% { opacity: 1; }
-  73% { opacity: 0; }
+  68% { opacity: 0; }
   100% { opacity: 0; }
 }
 @keyframes eclRingSoft {
   0%, 42% { opacity: 0; }
-  50% { opacity: .5; }
+  48% { opacity: .5; }
   60% { opacity: .5; }
-  73% { opacity: 0; }
+  68% { opacity: 0; }
   100% { opacity: 0; }
 }
+
+/* --- crowd scene: animated silhouettes --- */
+.egg-bird {
+  animation: eggFlyX var(--dur, 32s) linear infinite;
+  animation-delay: var(--del, 0s);
+}
+@keyframes eggFlyX {
+  from { transform: translateX(-280px); }
+  to { transform: translateX(1720px); }
+}
+
+.egg-point .arm-l { animation: armPointL 9s ease-in-out infinite; animation-delay: var(--del, 0s); }
+.egg-point .arm-r { animation: armPointR 9s ease-in-out infinite; animation-delay: var(--del, 0s); }
+@keyframes armPointL {
+  0%, 70% { transform: rotate(0deg); }
+  80% { transform: rotate(-12deg); }
+  90% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes armPointR {
+  0%, 70% { transform: rotate(0deg); }
+  80% { transform: rotate(20deg); }
+  90% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.egg-stand { animation: bodySway var(--dur, 9s) ease-in-out infinite; animation-delay: var(--del, 0s); }
+.egg-sit { animation: bodySlight var(--dur, 7s) ease-in-out infinite; animation-delay: var(--del, 0s); }
+@keyframes bodySway {
+  0%, 80% { transform: rotate(0deg); }
+  90% { transform: rotate(1.2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes bodySlight {
+  0%, 85% { transform: rotate(0deg); }
+  92% { transform: rotate(0.6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.egg-giraffe { animation: giraffeLook var(--dur, 18s) ease-in-out infinite; animation-delay: var(--del, 0s); }
+@keyframes giraffeLook {
+  0%, 70% { transform: rotate(0deg); }
+  80% { transform: rotate(-6deg); }
+  90% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* --- tree swaying and leaf movement for all scenes --- */
+.egg-tree circle { animation: leafDrift 7s ease-in-out infinite alternate; }
+.egg-tree circle:nth-child(2) { animation-delay: 1.2s; }
+.egg-tree circle:nth-child(3) { animation-delay: 2.4s; }
+@keyframes leafDrift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(2px, -1px); }
