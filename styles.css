@@ -2724,3 +2724,345 @@ input[type="range"]:focus-visible { outline-offset: 4px; }
     transition-duration: .01ms !important;
   }
 }
+
+/* ==========================================================================
+   Hidden interlude — two quick clicks on the logo
+   Full-screen eclipse reverie: blurred page, slow crossfading scenes,
+   procedural ambience, rotating field-note quotes.
+   ========================================================================== */
+body.egg-open { overflow: hidden; }
+
+.egg {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .7s ease, visibility 0s linear .7s;
+}
+.egg.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease;
+}
+.egg[hidden] { display: none; }
+
+.egg-stage {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #0d141c;
+}
+.egg-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  backdrop-filter: blur(20px) saturate(.72) brightness(.5);
+  -webkit-backdrop-filter: blur(20px) saturate(.72) brightness(.5);
+  background: rgba(7, 16, 15, .38);
+}
+.egg-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 2.8s ease;
+  background: #0d141c;
+}
+.egg-scene.is-on { opacity: 1; }
+.egg-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.egg-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(4, 8, 10, .55) 100%);
+}
+
+/* --- scene motion (all slow) --- */
+.egg-wave-a { animation: eggDriftX 14s linear infinite; }
+.egg-wave-b { animation: eggDriftX 19s linear infinite; }
+@keyframes eggDriftX { to { transform: translateX(-360px); } }
+
+.egg-shimmer { animation: eggShimmer 8s ease-in-out infinite alternate; }
+@keyframes eggShimmer { from { opacity: .35; } to { opacity: .85; } }
+
+.egg-palm,
+.egg-tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: eggSway 9s ease-in-out infinite alternate;
+}
+.egg-tree { animation-duration: var(--dur, 9s); animation-delay: var(--del, 0s); }
+@keyframes eggSway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.8deg); }
+}
+
+.egg-fly {
+  animation: eggFlyX var(--dur, 120s) linear infinite;
+  animation-delay: var(--del, 0s);
+}
+@keyframes eggFlyX {
+  from { transform: translateX(-240px); }
+  to { transform: translateX(1680px); }
+}
+
+.egg-cloud {
+  animation: eggCloud var(--dur, 150s) ease-in-out infinite alternate;
+  animation-delay: var(--del, 0s);
+}
+@keyframes eggCloud {
+  from { transform: translateX(-180px); }
+  to { transform: translateX(180px); }
+}
+
+.egg-star {
+  animation: eggTwinkle var(--dur, 7s) ease-in-out infinite alternate;
+  animation-delay: var(--del, 0s);
+}
+@keyframes eggTwinkle { from { opacity: .12; } to { opacity: .85; } }
+
+.egg-mist { animation: eggMist 13s ease-in-out infinite alternate; }
+@keyframes eggMist { from { opacity: .18; } to { opacity: .5; } }
+
+.egg-fire {
+  animation: eggFire var(--dur, 9s) ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+@keyframes eggFire {
+  0% { transform: translate(0, 0); opacity: .1; }
+  35% { opacity: .95; }
+  70% { transform: translate(var(--dx, 30px), var(--dy, -40px)); opacity: .45; }
+  100% { transform: translate(calc(var(--dx, 30px) * .5), calc(var(--dy, -40px) * .5)); opacity: .1; }
+}
+
+.egg-petal {
+  animation: eggPetal var(--dur, 32s) linear infinite;
+  animation-delay: var(--del, 0s);
+}
+@keyframes eggPetal {
+  0% { transform: translate(0, -40px) rotate(0deg); opacity: 0; }
+  12% { opacity: .75; }
+  80% { opacity: .6; }
+  100% { transform: translate(26px, 200px) rotate(340deg); opacity: 0; }
+}
+
+/* --- overlay chrome --- */
+.egg-kicker {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  opacity: .85;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.egg-quote {
+  position: absolute;
+  left: 50%;
+  bottom: 118px;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: min(680px, 86vw);
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.egg-quote blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(19px, 2.6vw, 30px);
+  line-height: 1.35;
+  color: var(--cream);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .55);
+  opacity: 1;
+  transition: opacity .8s ease;
+}
+.egg-quote figcaption {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--cream-faint);
+}
+
+.egg-ui {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.egg-scenes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(8, 15, 17, .55);
+  border: 1px solid rgba(255, 220, 170, .16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.egg-scene-name {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cream-faint);
+  padding: 0 8px 0 4px;
+  min-width: 62px;
+}
+.egg-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 220, 170, .18);
+  background: rgba(8, 15, 17, .55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 9px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .3s ease, color .3s ease, background .3s ease;
+}
+.egg-btn svg { width: 12px; height: 12px; }
+.egg-btn:hover { border-color: var(--gold); color: var(--gold-soft); }
+.egg-btn.is-off { color: var(--cream-faint); }
+.egg-btn-leave { border-color: rgba(255, 179, 92, .4); }
+
+.egg-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(248, 240, 227, .38);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .egg-quote { bottom: 132px; }
+  .egg-ui { gap: 8px; }
+  .egg-scene-name { display: none; }
+  .egg-btn { padding: 8px 12px; font-size: 9.5px; }
+}
+
+/* --- the eclipse: a slow ~96s cycle — approach, ring of fire, departure --- */
+.egg-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #02060a;
+  opacity: 0;
+  animation: eclDim 96s linear infinite;
+}
+@keyframes eclDim {
+  0%, 10% { opacity: 0; }
+  40% { opacity: .36; }
+  58% { opacity: .3; }
+  78% { opacity: .1; }
+  90%, 100% { opacity: 0; }
+}
+
+.egg-eclipse {
+  position: absolute;
+  left: 50%;
+  top: 21%;
+  z-index: 3;
+  width: clamp(150px, 19vw, 240px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  animation: eclHover 60s ease-in-out infinite alternate;
+}
+@keyframes eclHover {
+  from { transform: translate(-50%, 0); }
+  to { transform: translate(-50%, 10px); }
+}
+
+.egg-eclipse .ecl-halo {
+  opacity: .55;
+  animation: eclHaloPulse 9s ease-in-out infinite alternate;
+}
+@keyframes eclHaloPulse { from { opacity: .45; } to { opacity: .68; } }
+
+.egg-eclipse .ecl-flare {
+  opacity: 0;
+  animation: eclFlare 96s linear infinite;
+}
+@keyframes eclFlare {
+  0%, 40% { opacity: 0; }
+  50% { opacity: .6; }
+  60% { opacity: .55; }
+  72% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* The moon's whole pass: waits off-frame, slides in, settles into annularity,
+   holds the ring, then travels on and fades beyond the halo. */
+.egg-eclipse .ecl-moon-g { animation: eclMoon 96s linear infinite; }
+@keyframes eclMoon {
+  0%   { transform: translate(-170px, -34px); opacity: 0; }
+  5%   { opacity: 1; }
+  12%  { transform: translate(-152px, -24px); opacity: 1; animation-timing-function: cubic-bezier(.42, .04, .3, 1); }
+  38%  { transform: translate(-20px, 5px); opacity: 1; }
+  46%  { transform: translate(0, 0); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  58%  { transform: translate(0, 0); opacity: 1; animation-timing-function: cubic-bezier(.55, .06, .35, 1); }
+  84%  { transform: translate(148px, 56px); opacity: 1; }
+  91%  { transform: translate(182px, 92px); opacity: 0; }
+  100% { transform: translate(182px, 92px); opacity: 0; }
+}
+
+.egg-eclipse .ecl-ring  { opacity: 0; animation: eclRing 96s linear infinite; }
+.egg-eclipse .ecl-ring2 { opacity: 0; animation: eclRingSoft 96s linear infinite; }
+@keyframes eclRing {
+  0%, 42% { opacity: 0; }
+  50% { opacity: 1; }
+  60% { opacity: 1; }
+  73% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes eclRingSoft {
+  0%, 42% { opacity: 0; }
+  50% { opacity: .5; }
+  60% { opacity: .5; }
+  73% { opacity: 0; }
+  100% { opacity: 0; }
+}
