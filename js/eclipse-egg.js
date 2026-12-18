@@ -59,7 +59,7 @@
     { id: 'beach', label: 'Beach' },
     { id: 'mountains', label: 'Highlands' },
     { id: 'park', label: 'Park' },
-    { id: 'desert', label: 'Desert', snd: 'mountains' }
+    { id: 'desert', label: 'Desert' }
   ];
   var SCENE_MS = 22000;
   var QUOTE_MS = 18000;
@@ -400,6 +400,48 @@
       }, (dur + 0.3) * 1000);
     },
 
+    voiceBlip: function () {
+      var c = this.ctx, t = c.currentTime + 0.03;
+      var out = this.bus || this.master;
+      var o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+      o.type = 'sawtooth';
+      o.frequency.value = 95 + Math.random() * 90;
+      f.type = 'bandpass'; f.frequency.value = 420 + Math.random() * 700; f.Q.value = 2.5;
+      var dur = 0.07 + Math.random() * 0.16;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.012 + Math.random() * 0.012, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(f); f.connect(g); g.connect(out);
+      o.start(t); o.stop(t + dur + 0.05);
+      this.track(o, true); this.track(f, false); this.track(g, false);
+    },
+
+    crowd: function (level) {
+      var self = this;
+      var bed = this.bed('bandpass', 480, 0.7);
+      this.bedIn(bed, level || 0.05);
+      this.lfo(0.11, 0.02, bed.gain.gain);
+      this.lfo(0.043, 120, bed.filter.frequency);
+      this.later(0.4, 1.4, function () { self.voiceBlip(); });
+    },
+
+    crackle: function () {
+      var c = this.ctx, t = c.currentTime + Math.random() * 0.2;
+      var out = this.bus || this.master;
+      var src = c.createBufferSource(); src.buffer = this.noiseBuf();
+      var f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2600 + Math.random() * 2000;
+      var g = c.createGain();
+      var dur = 0.02 + Math.random() * 0.05;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.02 + Math.random() * 0.03, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(out);
+      src.start(t); src.stop(t + dur + 0.02);
+      this.track(src, true); this.track(f, false); this.track(g, false);
+      var self = this;
+      this.later(0.05, 0.5, function () { self.crackle(); });
+    },
+
     later: function (min, max, fn) {
       var self = this, gen = this.gen;
       var id = setTimeout(function () {
@@ -430,6 +472,7 @@
         this.lfo(0.16, 0.035, chop.gain.gain);
         this.later(6, 14, function () { self.gull(); });
         this.later(7, 13, function () { self.wash(); });
+        self.crowd(0.04);
       } else if (name === 'mountains') {
         var mbed = this.bed('bandpass', 300, 0.6);
         this.bedIn(mbed, 0.28);
@@ -450,6 +493,17 @@
         this.later(3.5, 9, function () { self.bird(); });
         this.later(1.8, 4.5, function () { self.cricketBurst(); });
         this.later(16, 30, function () { self.owl(); });
+        self.crowd(0.035);
+        this.later(0.3, 1.2, function () { self.crackle(); });
+      } else if (name === 'desert') {
+        var dbed = this.bed('lowpass', 240, 0.5);
+        this.bedIn(dbed, 0.3);
+        this.lfo(0.04, 0.13, dbed.gain.gain);
+        this.lfo(0.017, 200, dbed.filter.frequency);
+        var heat = this.bed('bandpass', 1400, 6);
+        this.bedIn(heat, 0.008);
+        this.lfo(0.3, 0.004, heat.gain.gain);
+        this.later(18, 40, function () { self.distantBird(); });
       }
     },
 
