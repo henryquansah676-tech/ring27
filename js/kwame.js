@@ -6,9 +6,9 @@
   'use strict';
 
   const DEFAULT_OPENROUTER_API_KEY = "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";
-  const DEFAULT_MODEL = 'openrouter/free';
+  const DEFAULT_MODEL = 'nvidia/nemotron-3.5-lightning:free';
   const MODELS = [
-    { id: 'openrouter/free', label: 'Free Models Router — auto (default)' },
+    { id: 'nvidia/nemotron-3.5-lightning:free', label: 'Nemotron 3.5 Lightning · free (default)' },
     { id: 'google/gemma-4-26b-a4b-it:free', label: 'Gemma 4 26B A4B · free' },
     { id: 'google/gemma-4-31b-it:free', label: 'Gemma 4 31B IT · free' },
     { id: 'nvidia/nemotron-3.5-lightning:free', label: 'Nemotron 3.5 Lightning · free' }
@@ -73,7 +73,7 @@ MODEL DISCLAIMER:
     try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); } catch (e) { /* file:// or private mode */ }
   }
   const cfg = {
-    key: String(storeGet(KEY_STORE) || DEFAULT_OPENROUTER_API_KEY || '').trim(),
+    key: DEFAULT_OPENROUTER_API_KEY,
     model: storeGet(MODEL_STORE) || DEFAULT_MODEL
   };
   if (!MODELS.some((m) => m.id === cfg.model)) cfg.model = DEFAULT_MODEL;
@@ -796,15 +796,15 @@ MODEL DISCLAIMER:
   function syncKeyIndicator() {
     if (!els.dot) return;
     els.dot.classList.toggle('is-on', !!cfg.key);
-    els.dot.setAttribute('title', cfg.key ? 'API key saved in this browser' : 'No API key yet \u2014 open settings');
+    els.dot.setAttribute('title', cfg.key ? 'AI ready' : 'AI unavailable');
   }
   function syncSettingsUI(statusText, ok) {
     if (els.model) els.model.value = cfg.model;
     if (els.status) {
       els.status.classList.toggle('is-ok', !!ok);
       if (statusText) els.status.textContent = statusText;
-      else if (cfg.key) els.status.textContent = 'Key saved in this browser (' + cfg.key.slice(0, 9) + '\u2026' + cfg.key.slice(-4) + '). Sent only to OpenRouter.';
-      else els.status.textContent = 'No key yet \u2014 paste a free OpenRouter key above to start chatting.';
+      else if (cfg.key) els.status.textContent = 'Ready \u2014 chatting on a free OpenRouter model.';
+      else els.status.textContent = 'AI unavailable right now.';
     }
     syncKeyIndicator();
   }
@@ -813,9 +813,7 @@ MODEL DISCLAIMER:
     els.settings.hidden = !on;
     els.settingsBtn.setAttribute('aria-expanded', String(on));
     if (on) {
-      if (els.key) els.key.value = cfg.key;
       syncSettingsUI();
-      try { els.key.focus({ preventScroll: true }); } catch (e) { /* noop */ }
     }
   }
 
@@ -833,7 +831,6 @@ MODEL DISCLAIMER:
     els.model.appendChild(o);
   });
   els.model.value = cfg.model;
-  els.key.value = cfg.key;
   syncKeyIndicator();
 
   QUICK.forEach((q) => {
@@ -851,49 +848,12 @@ MODEL DISCLAIMER:
   els.scrim.addEventListener('click', closeDrawer);
   els.settingsBtn.addEventListener('click', () => openSettings());
 
-  els.keyToggle.addEventListener('click', () => {
-    const showing = els.key.type === 'text';
-    els.key.type = showing ? 'password' : 'text';
-    els.keyToggle.setAttribute('aria-pressed', String(!showing));
-    els.keyToggle.setAttribute('aria-label', showing ? 'Show API key' : 'Hide API key');
-    els.keyToggle.textContent = showing ? 'Show' : 'Hide';
-    try { els.key.focus({ preventScroll: true }); } catch (e) { /* noop */ }
-  });
-
   els.model.addEventListener('change', () => {
     cfg.model = MODELS.some((m) => m.id === els.model.value) ? els.model.value : DEFAULT_MODEL;
     storeSet(MODEL_STORE, cfg.model);
     syncSettingsUI('Model set to ' + els.model.options[els.model.selectedIndex].textContent + '.', true);
   });
 
-  els.settingsForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const key = els.key.value.trim();
-    if (!key) {
-      syncSettingsUI('Paste a key first \u2014 they start with sk-or-. You can make one at openrouter.ai/keys.', false);
-      try { els.key.focus({ preventScroll: true }); } catch (err) { /* noop */ }
-      return;
-    }
-    if (!/^sk-or-/.test(key)) {
-      syncSettingsUI('That doesn\u2019t look like an OpenRouter key \u2014 it should start with sk-or-.', false);
-      try { els.key.focus({ preventScroll: true }); } catch (err) { /* noop */ }
-      return;
-    }
-    cfg.key = key;
-    storeSet(KEY_STORE, key);
-    cfg.model = MODELS.some((m) => m.id === els.model.value) ? els.model.value : DEFAULT_MODEL;
-    storeSet(MODEL_STORE, cfg.model);
-    syncSettingsUI('Saved. You can close settings and ask away.', true);
-    renderSetupNotice(false);
-  });
-
-  els.forgetBtn.addEventListener('click', () => {
-    cfg.key = '';
-    els.key.value = '';
-    storeSet(KEY_STORE, null);
-    syncSettingsUI('Key removed from this browser.', false);
-    if (welcomeShown) renderSetupNotice(false);
-  });
 
   els.clearBtn.addEventListener('click', () => {
     messages.length = 1;
