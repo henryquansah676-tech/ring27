@@ -3131,3 +3131,14 @@ body.egg-open { overflow: hidden; }
 .egg-fly:nth-of-type(2) path{animation-duration:4.4s;animation-delay:-1.4s}
 .egg-fly:nth-of-type(3) path{animation-duration:5.1s;animation-delay:-2.6s}
 @keyframes eggFlyBob{from{transform:translateY(-10px) rotate(-6deg)}to{transform:translateY(12px) rotate(7deg)}}
+
+/* trees: organic multi-phase sway instead of stiff metronome rock */
+.egg-palm,.egg-tree{animation:eggSway2 8.5s ease-in-out infinite alternate}
+.egg-tree{animation-duration:var(--dur,9s);animation-delay:var(--del,0s)}
+@keyframes eggSway2{
+ 0%{transform:rotate(-2.2deg) translateX(-2px)}
+ 30%{transform:rotate(1.1deg) translateX(1px)}
+ 55%{transform:rotate(-.6deg) translateX(-1px)}
+ 80%{transform:rotate(2.4deg) translateX(2px)}
+ 100%{transform:rotate(-1.2deg) translateX(0)}
+}
