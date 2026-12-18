@@ -3120,8 +3120,14 @@ body.egg-open { overflow: hidden; }
 .egg-stage .egg-art,.egg-stage .egg-eclipse{transition:transform .18s ease-out}
 .egg-stage{--px:0px;--py:0px}
 .egg-stage.is-par .egg-scene.is-on .egg-art{transform:translate(var(--px),var(--py)) scale(1.03)}
-.egg-stage.is-par .egg-eclipse{transform:translate(calc(var(--px)*-1.4),calc(var(--py)*-1.4))}
+
 
 /* fix: keep the eclipse artwork above the phase-dim/dip overlays */
-.egg-stage .egg-eclipse{position:relative;z-index:7}
+.egg-stage .egg-eclipse{z-index:7}
 .egg-meteor{z-index:8}
+
+/* birds: gentle bob + bank so gulls dont fly like paper planes */
+.egg-fly path{transform-box:fill-box;transform-origin:center;animation:eggFlyBob 3.6s ease-in-out infinite alternate}
+.egg-fly:nth-of-type(2) path{animation-duration:4.4s;animation-delay:-1.4s}
+.egg-fly:nth-of-type(3) path{animation-duration:5.1s;animation-delay:-2.6s}
+@keyframes eggFlyBob{from{transform:translateY(-10px) rotate(-6deg)}to{transform:translateY(12px) rotate(7deg)}}
