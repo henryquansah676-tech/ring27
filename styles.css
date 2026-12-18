@@ -3121,3 +3121,7 @@ body.egg-open { overflow: hidden; }
 .egg-stage{--px:0px;--py:0px}
 .egg-stage.is-par .egg-scene.is-on .egg-art{transform:translate(var(--px),var(--py)) scale(1.03)}
 .egg-stage.is-par .egg-eclipse{transform:translate(calc(var(--px)*-1.4),calc(var(--py)*-1.4))}
+
+/* fix: keep the eclipse artwork above the phase-dim/dip overlays */
+.egg-stage .egg-eclipse{position:relative;z-index:7}
+.egg-meteor{z-index:8}
