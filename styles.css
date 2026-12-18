@@ -3142,3 +3142,26 @@ body.egg-open { overflow: hidden; }
  80%{transform:rotate(2.4deg) translateX(2px)}
  100%{transform:rotate(-1.2deg) translateX(0)}
 }
+
+/* waves: slower drift + vertical surge/bob so water feels liquid, not conveyor */
+.egg-wave-a{animation:eggWaveDrift 36s linear infinite}
+.egg-wave-b{animation:eggWaveDrift 52s linear infinite}
+.egg-wave-a path{animation:eggWaveBob 7.5s ease-in-out infinite alternate;transform-box:fill-box}
+.egg-wave-b path{animation:eggWaveBob 10.5s ease-in-out infinite alternate-reverse;transform-box:fill-box}
+@keyframes eggWaveDrift{to{transform:translateX(-360px)}}
+@keyframes eggWaveBob{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-7px) scaleY(1.06)}}
+
+/* canopies: real leaf flutter, not a 2px shiver */
+.egg-tree circle{animation:eggLeafFlutter 5.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.egg-tree circle:nth-child(2){animation-duration:6.4s;animation-delay:-2s}
+.egg-tree circle:nth-child(3){animation-duration:4.6s;animation-delay:-3.4s}
+@keyframes eggLeafFlutter{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(5px,-5px) rotate(4deg)}}
+
+/* palm fronds: individual flutter */
+.egg-palm path:nth-child(n+2):nth-child(-n+7){transform-box:fill-box;transform-origin:50% 90%;animation:eggFrond 4.8s ease-in-out infinite alternate}
+.egg-palm path:nth-child(3){animation-duration:5.6s;animation-delay:-1.2s}
+.egg-palm path:nth-child(4){animation-duration:4.2s;animation-delay:-2.8s}
+.egg-palm path:nth-child(5){animation-duration:6.1s;animation-delay:-.7s}
+.egg-palm path:nth-child(6){animation-duration:5s;animation-delay:-3.6s}
+.egg-palm path:nth-child(7){animation-duration:4.5s;animation-delay:-2s}
+@keyframes eggFrond{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
