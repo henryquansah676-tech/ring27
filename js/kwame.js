@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const DEFAULT_OPENROUTER_API_KEY = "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";
+  const DEFAULT_OPENROUTER_API_KEY = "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";
   const DEFAULT_MODEL = 'openrouter/free';
   const MODELS = [
     { id: 'openrouter/free', label: 'Free Models Router — auto (default)' },
