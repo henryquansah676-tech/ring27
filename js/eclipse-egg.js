@@ -58,7 +58,8 @@
   var SCENES = [
     { id: 'beach', label: 'Beach' },
     { id: 'mountains', label: 'Highlands' },
-    { id: 'park', label: 'Park' }
+    { id: 'park', label: 'Park' },
+    { id: 'desert', label: 'Desert', snd: 'mountains' }
   ];
   var SCENE_MS = 22000;
   var QUOTE_MS = 18000;
@@ -167,6 +168,31 @@
     + '<ellipse class="egg-petal" style="--dur:31s;--del:-12s" cx="500" cy="560" rx="5" ry="3"/>'
     + '<ellipse class="egg-petal" style="--dur:36s;--del:-22s" cx="900" cy="580" rx="5" ry="3"/>'
     + '</g>'
+    + '</svg>';
+
+  var DESERT_SVG =
+    '<svg class="egg-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<defs>'
+    + '<linearGradient id="eggDSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120e24"/><stop offset=".5" stop-color="#3a2240"/><stop offset=".76" stop-color="#8a4a34"/><stop offset="1" stop-color="#e8a44e"/></linearGradient>'
+    + '<linearGradient id="eggDDune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3226"/><stop offset="1" stop-color="#241209"/></linearGradient>'
+    + '</defs>'
+    + '<rect width="1440" height="900" fill="url(#eggDSky)"/>'
+    + '<g fill="#ffe9c8">'
+    + '<circle class="egg-star" style="--dur:7s" cx="200" cy="110" r="1.6"/><circle class="egg-star" style="--dur:9s;--del:-3s" cx="520" cy="70" r="1.3"/>'
+    + '<circle class="egg-star" style="--dur:6s;--del:-2s" cx="860" cy="130" r="1.7"/><circle class="egg-star" style="--dur:8s;--del:-5s" cx="1180" cy="80" r="1.4"/>'
+    + '<circle class="egg-star" style="--dur:10s;--del:-4s" cx="1380" cy="200" r="1.5"/><circle class="egg-star" style="--dur:7.5s;--del:-1s" cx="90" cy="240" r="1.4"/>'
+    + '</g>'
+    + '<circle cx="1080" cy="560" r="86" fill="#ffdf9e" opacity=".9"/>'
+    + '<circle cx="1080" cy="560" r="120" fill="#ffbf72" opacity=".25"/>'
+    + '<path d="M0 640 Q 240 560 520 620 T 1040 600 T 1440 640 V900 H0 Z" fill="url(#eggDDune)" opacity=".85"/>'
+    + '<path d="M0 720 Q 360 640 720 700 T 1440 690 V900 H0 Z" fill="#2b140c"/>'
+    + '<path d="M0 810 Q 420 740 840 800 T 1440 780 V900 H0 Z" fill="#1a0c07"/>'
+    + '<g transform="translate(640 806)">'
+    + '<circle cx="0" cy="-52" r="9" fill="#120a06"/><path d="M0 -43 C -10 -30 -14 -18 -14 0 L 14 0 C 14 -18 10 -30 0 -43 Z" fill="#120a06"/>'
+    + '<path d="M-14 0 L -30 26 M14 0 L 30 26 M-8 8 L -20 30 M8 8 L 20 30" stroke="#120a06" stroke-width="4" stroke-linecap="round"/>'
+    + '<path d="M-30 26 L -52 12 M30 26 L 52 12" stroke="#120a06" stroke-width="3" stroke-linecap="round"/>'
+    + '</g>'
+    + '<g class="egg-fly" style="--dur:130s;--del:-50s"><g transform="translate(0 300) scale(.5)"><path d="M0 0 q9 -9 18 0 q9 -9 18 0" fill="none" stroke="rgba(30,20,40,.8)" stroke-width="4" stroke-linecap="round"/></g></g>'
     + '</svg>';
 
   /* The shared eclipse: one sun, one moon. On open, the moon glides in from
@@ -480,6 +506,7 @@
       if (this.ctx && this.master && this.scene) this.fadeMaster(this.target(), 0.3);
     }
   };
+  window.__RING_EGG_FX = FX;
 
   /* ============================ overlay ============================ */
 
@@ -503,6 +530,7 @@
       + sceneHTML('beach', BEACH_SVG)
       + sceneHTML('mountains', MOUNTAIN_SVG)
       + sceneHTML('park', PARK_SVG)
+      + sceneHTML('desert', DESERT_SVG)
       + '<div class="egg-dim" aria-hidden="true"></div>'
       + ECLIPSE_SVG
       + '<div class="egg-vignette" aria-hidden="true"></div>'
@@ -563,7 +591,7 @@
       el.setAttribute('aria-hidden', on ? 'false' : 'true');
     });
     if (sceneNameEl) sceneNameEl.textContent = SCENES[sceneIdx].label;
-    FX.startScene(SCENES[sceneIdx].id);
+    FX.startScene(SCENES[sceneIdx].snd || SCENES[sceneIdx].id);
   }
 
   function openEgg(trigger) {

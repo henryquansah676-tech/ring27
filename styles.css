@@ -3104,3 +3104,20 @@ body.egg-open { overflow: hidden; }
   from { transform: translate(0, 0); }
   to { transform: translate(2px, -1px); }
 }
+
+/* ===== eclipse egg plus: phase dim, dips, meteors, embers, golden, progress, parallax ===== */
+.egg-phase-dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(4,6,14,.88),rgba(8,10,20,.55) 55%,rgba(10,12,24,.3));opacity:0;pointer-events:none;transition:opacity .3s linear;z-index:5}
+.egg-dip{position:absolute;inset:0;background:#02030a;opacity:0;pointer-events:none;transition:opacity .55s ease;z-index:6}
+.egg-meteor{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,240,200,.8);opacity:0;animation:eggMeteor 1.5s ease-out forwards;z-index:7}
+@keyframes eggMeteor{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--mx),var(--my))}}
+.egg-ember{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 8px 2px rgba(255,190,90,.55);opacity:0;animation:eggEmber var(--dur,7s) ease-in forwards;z-index:4}
+@keyframes eggEmber{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.egg-progress{position:absolute;left:26px;right:26px;bottom:64px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;z-index:8;opacity:.85}
+.egg-progress i{display:block;height:100%;background:linear-gradient(90deg,#ffdf9e,#fff3d4);transform-origin:left;transform:scaleX(0)}
+.egg-progress-label{position:absolute;left:0;top:-20px;font-family:var(--mono,monospace);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,240,214,.75)}
+.egg-golden .egg-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,190,80,.16),rgba(255,120,40,.08) 45%,rgba(20,8,30,.18));pointer-events:none;z-index:5}
+.egg-golden .egg-quote blockquote{color:#ffe6b0}
+.egg-stage .egg-art,.egg-stage .egg-eclipse{transition:transform .18s ease-out}
+.egg-stage{--px:0px;--py:0px}
+.egg-stage.is-par .egg-scene.is-on .egg-art{transform:translate(var(--px),var(--py)) scale(1.03)}
+.egg-stage.is-par .egg-eclipse{transform:translate(calc(var(--px)*-1.4),calc(var(--py)*-1.4))}
