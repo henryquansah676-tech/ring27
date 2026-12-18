@@ -3095,51 +3095,6 @@ body.egg-open { overflow: hidden; }
   100% { opacity: 0; }
 }
 
-/* --- crowd scene: animated silhouettes --- */
-.egg-bird {
-  animation: eggFlyX var(--dur, 32s) linear infinite;
-  animation-delay: var(--del, 0s);
-}
-@keyframes eggFlyX {
-  from { transform: translateX(-280px); }
-  to { transform: translateX(1720px); }
-}
-
-.egg-point .arm-l { animation: armPointL 9s ease-in-out infinite; animation-delay: var(--del, 0s); }
-.egg-point .arm-r { animation: armPointR 9s ease-in-out infinite; animation-delay: var(--del, 0s); }
-@keyframes armPointL {
-  0%, 70% { transform: rotate(0deg); }
-  80% { transform: rotate(-12deg); }
-  90% { transform: rotate(0deg); }
-  100% { transform: rotate(0deg); }
-}
-@keyframes armPointR {
-  0%, 70% { transform: rotate(0deg); }
-  80% { transform: rotate(20deg); }
-  90% { transform: rotate(0deg); }
-  100% { transform: rotate(0deg); }
-}
-
-.egg-stand { animation: bodySway var(--dur, 9s) ease-in-out infinite; animation-delay: var(--del, 0s); }
-.egg-sit { animation: bodySlight var(--dur, 7s) ease-in-out infinite; animation-delay: var(--del, 0s); }
-@keyframes bodySway {
-  0%, 80% { transform: rotate(0deg); }
-  90% { transform: rotate(1.2deg); }
-  100% { transform: rotate(0deg); }
-}
-@keyframes bodySlight {
-  0%, 85% { transform: rotate(0deg); }
-  92% { transform: rotate(0.6deg); }
-  100% { transform: rotate(0deg); }
-}
-
-.egg-giraffe { animation: giraffeLook var(--dur, 18s) ease-in-out infinite; animation-delay: var(--del, 0s); }
-@keyframes giraffeLook {
-  0%, 70% { transform: rotate(0deg); }
-  80% { transform: rotate(-6deg); }
-  90% { transform: rotate(0deg); }
-  100% { transform: rotate(0deg); }
-}
 
 /* --- tree swaying and leaf movement for all scenes --- */
 .egg-tree circle { animation: leafDrift 7s ease-in-out infinite alternate; }
@@ -3148,3 +3103,4 @@ body.egg-open { overflow: hidden; }
 @keyframes leafDrift {
   from { transform: translate(0, 0); }
   to { transform: translate(2px, -1px); }
+}

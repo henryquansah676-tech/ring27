@@ -23,8 +23,7 @@
   var SCENES = [
     { id: 'beach', label: 'Beach' },
     { id: 'mountains', label: 'Highlands' },
-    { id: 'park', label: 'Park' },
-    { id: 'crowd', label: 'Crowd' }
+    { id: 'park', label: 'Park' }
   ];
   var SCENE_MS = 22000;
   var QUOTE_MS = 18000;
@@ -133,81 +132,6 @@
     + '<ellipse class="egg-petal" style="--dur:31s;--del:-12s" cx="500" cy="560" rx="5" ry="3"/>'
     + '<ellipse class="egg-petal" style="--dur:36s;--del:-22s" cx="900" cy="580" rx="5" ry="3"/>'
     + '</g>'
-    + '</svg>';
-
-  var CROWD_SVG =
-    '<svg class="egg-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-    + '<defs>'
-    + '<linearGradient id="eggCSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1422"/><stop offset=".55" stop-color="#2a2a48"/><stop offset=".78" stop-color="#7a4a42"/><stop offset="1" stop-color="#d88e48"/></linearGradient>'
-    + '<linearGradient id="eggCHorizon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c4038"/><stop offset=".7" stop-color="#3d3028"/><stop offset="1" stop-color="#251f1a"/></linearGradient>'
-    + '</defs>'
-    + '<rect width="1440" height="900" fill="url(#eggCSky)"/>'
-    + '<path d="M0 580 Q 400 530 720 560 T 1440 540 V590 H0 Z" fill="url(#eggCHorizon)"/>'
-    + '<g class="egg-tree" style="--dur:11s"><g transform="translate(80 880)">'
-    + '<rect x="-8" y="-140" width="16" height="140" rx="6" fill="#0c1712"/>'
-    + '<circle cx="0" cy="-180" r="68" fill="#0f2419"/><circle cx="-52" cy="-150" r="46" fill="#0d2015"/><circle cx="52" cy="-150" r="46" fill="#0e2217"/>'
-    + '<circle cx="-35" cy="-140" r="28" fill="#0c1e14"/><circle cx="35" cy="-140" r="28" fill="#0d2016"/>'
-    + '</g></g>'
-    + '<g class="egg-tree" style="--dur:13s;--del:-4s"><g transform="translate(190 890) scale(.85)">'
-    + '<rect x="-8" y="-140" width="16" height="140" rx="6" fill="#0c1712"/>'
-    + '<circle cx="0" cy="-180" r="68" fill="#0f2419"/><circle cx="-52" cy="-150" r="46" fill="#0d2015"/><circle cx="52" cy="-150" r="46" fill="#0e2217"/>'
-    + '</g></g>'
-    + '<g class="egg-bird" style="--dur:28s;--del:-8s"><g transform="translate(0 320) scale(.7)"><path d="M0 0 q12 -12 24 0 q12 -12 24 0" fill="none" stroke="rgba(12,18,22,.9)" stroke-width="4" stroke-linecap="round"/></g></g>'
-    + '<g class="egg-bird" style="--dur:35s;--del:-18s"><g transform="translate(0 240) scale(.5)"><path d="M0 0 q12 -12 24 0 q12 -12 24 0" fill="none" stroke="rgba(12,18,22,.75)" stroke-width="4.5" stroke-linecap="round"/></g></g>'
-    + '<g class="egg-bird" style="--dur:42s;--del:-25s"><g transform="translate(0 380) scale(.45)"><path d="M0 0 q12 -12 24 0 q12 -12 24 0" fill="none" stroke="rgba(12,18,22,.8)" stroke-width="5" stroke-linecap="round"/></g></g>'
-    + '<g class="egg-point person" style="--dur:9s;--del:-2s"><g transform="translate(620 890)">'
-    + '<ellipse cx="0" cy="-140" rx="18" ry="22" fill="#0a0e12"/>'
-    + '<path d="M-16 -115 L0 -70 L16 -115 L12 -55 L-12 -55 Z" fill="#0a0e12"/>'
-    + '<g class="arm-l" style="--del:0s"><path d="M-14 -95 L-32 -80" fill="none" stroke="#0a0e12" stroke-width="7" stroke-linecap="round"/></g>'
-    + '<g class="arm-r" style="--del:-4s"><path d="M14 -95 L42 -135" fill="none" stroke="#0a0e12" stroke-width="7" stroke-linecap="round"/></g>'
-    + '<ellipse cx="0" cy="-144" rx="22" ry="14" fill="#121922" opacity=".9" class="glasses"/>'
-    + '</g></g>'
-    + '<g class="egg-stand person" style="--dur:11s;--del:-5s"><g transform="translate(780 890)">'
-    + '<ellipse cx="0" cy="-140" rx="18" ry="22" fill="#0a0e12"/>'
-    + '<path d="M-16 -115 L0 -70 L16 -115 L12 -55 L-12 -55 Z" fill="#0a0e12"/>'
-    + '<ellipse cx="0" cy="-144" rx="22" ry="14" fill="#121922" opacity=".9" class="glasses"/>'
-    + '</g></g>'
-    + '<g class="egg-stand person" style="--dur:8.5s;--del:-3s"><g transform="translate(860 890) scale(.9)">'
-    + '<ellipse cx="0" cy="-140" rx="18" ry="22" fill="#0a0e12"/>'
-    + '<path d="M-16 -115 L0 -70 L16 -115 L12 -55 L-12 -55 Z" fill="#0a0e12"/>'
-    + '<ellipse cx="0" cy="-144" rx="22" ry="14" fill="#121922" opacity=".9" class="glasses"/>'
-    + '</g></g>'
-    + '<g class="egg-stand person" style="--dur:10s;--del:-7s"><g transform="translate(1020 890) scale(1.1)">'
-    + '<ellipse cx="0" cy="-140" rx="18" ry="22" fill="#0a0e12"/>'
-    + '<path d="M-16 -115 L0 -70 L16 -115 L12 -55 L-12 -55 Z" fill="#0a0e12"/>'
-    + '<ellipse cx="0" cy="-144" rx="22" ry="14" fill="#121922" opacity=".9" class="glasses"/>'
-    + '</g></g>'
-    + '<g class="egg-stand person" style="--dur:9.5s;--del:-1s"><g transform="translate(1100 890) scale(.95)">'
-    + '<ellipse cx="0" cy="-140" rx="18" ry="22" fill="#0a0e12"/>'
-    + '<path d="M-16 -115 L0 -70 L16 -115 L12 -55 L-12 -55 Z" fill="#0a0e12"/>'
-    + '<ellipse cx="0" cy="-144" rx="22" ry="14" fill="#121922" opacity=".9" class="glasses"/>'
-    + '</g></g>'
-    + '<g class="egg-sit person" style="--dur:7s;--del:-6s"><g transform="translate(1200 890)">'
-    + '<ellipse cx="0" cy="-115" rx="20" ry="24" fill="#0a0e12"/>'
-    + '<path d="M-14 -90 L0 -55 L14 -90 V-55 H-14 Z" fill="#0a0e12"/>'
-    + '<ellipse cx="0" cy="-120" rx="24" ry="16" fill="#121922" opacity=".9" class="glasses"/>'
-    + '</g></g>'
-    + '<g class="egg-sit person" style="--dur:8.5s;--del:-9s"><g transform="translate(1270 890) scale(.9)">'
-    + '<ellipse cx="0" cy="-115" rx="20" ry="24" fill="#0a0e12"/>'
-    + '<path d="M-14 -90 L0 -55 L14 -90 V-55 H-14 Z" fill="#0a0e12"/>'
-    + '<ellipse cx="0" cy="-120" rx="24" ry="16" fill="#121922" opacity=".9" class="glasses"/>'
-    + '</g></g>'
-    + '<g class="egg-giraffe" style="--dur:18s;--del:-12s"><g transform="translate(320 890)">'
-    + '<path d="M-8 0 L-8 -200 L-6 -240 L-2 -260 L2 -260 L6 -240 L8 -200 L8 0 Z" fill="#0a0e12"/>'
-    + '<ellipse cx="0" cy="-268" rx="16" ry="12" fill="#0a0e12"/>'
-    + '<path d="M-30 -140 L-36 -80 L-20 -80" fill="none" stroke="#0a0e12" stroke-width="8" stroke-linecap="round"/>'
-    + '<path d="M30 -140 L36 -80 L20 -80" fill="none" stroke="#0a0e12" stroke-width="8" stroke-linecap="round"/>'
-    + '<path d="M0 -268 L0 -290" fill="none" stroke="#0a0e12" stroke-width="5" stroke-linecap="round"/>'
-    + '<circle cx="0" cy="-290" r="4" fill="#0a0e12"/>'
-    + '</g></g>'
-    + '<g class="egg-giraffe" style="--dur:22s;--del:-20s"><g transform="translate(440 890) scale(.85)">'
-    + '<path d="M-8 0 L-8 -200 L-6 -240 L-2 -260 L2 -260 L6 -240 L8 -200 L8 0 Z" fill="#0a0e12"/>'
-    + '<ellipse cx="0" cy="-268" rx="16" ry="12" fill="#0a0e12"/>'
-    + '<path d="M-30 -140 L-36 -80 L-20 -80" fill="none" stroke="#0a0e12" stroke-width="8" stroke-linecap="round"/>'
-    + '<path d="M30 -140 L36 -80 L20 -80" fill="none" stroke="#0a0e12" stroke-width="8" stroke-linecap="round"/>'
-    + '<path d="M0 -268 L0 -290" fill="none" stroke="#0a0e12" stroke-width="5" stroke-linecap="round"/>'
-    + '<circle cx="0" cy="-290" r="4" fill="#0a0e12"/>'
-    + '</g></g>'
     + '</svg>';
 
   /* The shared eclipse: one sun, one moon. On open, the moon glides in from
@@ -465,16 +389,6 @@
         this.later(3.5, 9, function () { self.bird(); });
         this.later(1.8, 4.5, function () { self.cricketBurst(); });
         this.later(16, 30, function () { self.owl(); });
-      } else if (name === 'crowd') {
-        var cbed = this.bed('bandpass', 420, 0.5);
-        this.bedIn(cbed, 0.16);
-        this.lfo(0.06, 0.09, cbed.gain.gain);
-        var leaves = this.bed('bandpass', 2400, 0.6);
-        this.bedIn(leaves, 0.016);
-        this.lfo(1.6, 0.009, leaves.gain.gain);
-        this.later(3.5, 9, function () { self.bird(); });
-        this.later(1.8, 4.5, function () { self.cricketBurst(); });
-        this.later(14, 26, function () { self.distantBird(); });
       }
     },
 
@@ -554,7 +468,6 @@
       + sceneHTML('beach', BEACH_SVG)
       + sceneHTML('mountains', MOUNTAIN_SVG)
       + sceneHTML('park', PARK_SVG)
-      + sceneHTML('crowd', CROWD_SVG)
       + '<div class="egg-dim" aria-hidden="true"></div>'
       + ECLIPSE_SVG
       + '<div class="egg-vignette" aria-hidden="true"></div>'
